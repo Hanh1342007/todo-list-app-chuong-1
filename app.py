@@ -9,6 +9,7 @@ def add_task(task_name):
     })
     print(f"Đã thêm công việc: '{task_name}'")
 
+# Chức năng hiển thị danh sách
 def show_tasks():
     print("\n===== DANH SÁCH CÔNG VIỆC =====")
 
@@ -27,6 +28,15 @@ def complete_task(task_number):
     else:
         print("Số thứ tự công việc không hợp lệ!")
 
+# Chức năng xóa công việc
+def delete_task(task_number):
+    if 1 <= task_number <= len(tasks):
+        removed_task = tasks.pop(task_number - 1)
+        print(f"Đã xóa công việc: {removed_task['name']}")
+    else:
+        print("Số thứ tự công việc không hợp lệ!")
+
+# Điểm bắt đầu chương trình
 if __name__ == "__main__":
     print("Chào mừng đến với ứng dụng To-Do List!")
 
@@ -36,5 +46,9 @@ if __name__ == "__main__":
     show_tasks()
 
     complete_task(1)
+
+    show_tasks()
+
+    delete_task(2)
 
     show_tasks()
